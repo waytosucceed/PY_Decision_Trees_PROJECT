@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width: device-width, initial-scale=1.0">
+    <title>PROJECT</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffde57;
+            text-align: center;
+            color: #333;
+            word-wrap: break-word;
+        }
+
+        .header {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 5px 30px;
+            background-color: white;
+            text-align: left;
+        }
+
+        .logo {
+            width: 5%;
+        }
+
+        img {
+            vertical-align: middle;
+        }
+
+        .header-image {
+            width: 30%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            margin: 1rem 2rem;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #007bff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.5;
+            margin: 20px 2rem;
+            margin-bottom: 0 !important;
+        }
+
+        .highlight {
+            background: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .image-container {
+            margin: 20px 0;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer {
+            background: #007bff;
+            color: #fff;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        ol {
+            li {
+                margin-bottom: 0.7rem;
+            }
+        }
+
+        .instruction-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .instruction-img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Style for hidden image */
+        .hidden-image {
+            display: none;
+            margin-top: 20px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+    <div style="display: flex;font-size: 1.8rem;text-align: center;">
+     
+        <div style="width: 50%;text-align: center;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://github.com/WayToSucceed-Coding/loan_dataset.git" target="_blank" class="button">👉🏽 Data set</a>
+    </p>
+        </div>
+        <div style="width: 50%;text-align: center;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://colab.research.google.com/drive/1Gmpp3T9er2_6gJ2bcYMVR1iPj2tcR7Fg?usp=sharing" target="_blank" class="button">👉🏽 Project Template</a>
+    </p>
+        </div>
+    </div>
+    <div class="container">
+
+        <h1>Predicting Loan Approval Using a Decision Tree</h1>
+        <p style="font-size: 1.5rem;text-align: left;">
+        In this project, you will build a <b>Decision Tree classifier</b> to predict whether a bank should approve a loan application. Banks evaluate several factors before approving a loan, such as a person’s income, credit score, existing debt, and employment stability.
+<br>You will train a <b>Decision Tree model</b> to learn patterns in loan approval decisions and visualize the tree to understand how the model makes its decisions.
+<br><br><b style="color: blueviolet;">Task 1: Open Project Template</b>
+<br>Open the <b>Project Template link</b>.
+<br><br><b style="color: blueviolet;">Task 2: Upload and Load the Dataset</b>
+<br><b>Step 1:</b> Import <b>files from google.colab</b> and use the <b>upload()</b> function to upload the dataset.
+<br><b>Step 2:</b> Import the <b>pandas</b> library with the nickname <b>pd</b>.
+<br><b>Step 3:</b> Import <b>DecisionTreeClassifier</b> and <b>plot_tree</b> from <b>sklearn.tree</b>.
+<br><b>Step 4:</b> Import <b>train_test_split</b> from <b>sklearn.model_selection</b>.
+<br><b>Step 5:</b> Import <b>accuracy_score</b> and <b>confusion_matrix</b> from <b>sklearn.metrics</b>.
+<br><b>Step 6:</b> Import <b>matplotlib.pyplot</b> with the nickname <b>plt</b>.
+<br><b>Step 7:</b> Load the dataset using the <b>read_csv()</b> function of pandas and store it in a DataFrame named <b>df</b>.
+<br><b>Step 8:</b> Use <b>df.head()</b>, <b>df.shape</b>, and <b>df.isnull().sum()</b> to inspect the dataset.
+<br>The dataset contains the following columns:
+
+        </p>
+
+        <ul style="font-size: 1.5rem;text-align: left;">
+            <li><b>income_thousands:</b> Annual income of the applicant in thousands</li>
+<li><b>credit_score:</b> Credit score of the applicant (300–850)</li>
+<li><b>existing_debt_thousands:</b> Total existing debt in thousands</li>
+<li><b>years_employed:</b> Number of years the applicant has been employed</li>
+<li><b>loan_approved:</b> Output variable (1 = Loan Approved, 0 = Loan Rejected)</li>
+        </ul>
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Task 3: Prepare the Data</b>
+<br><b>Step 1:</b> Separate the dataset into:
+<br><b>X</b> — the input features
+<br> (income_thousands, credit_score, existing_debt_thousands, years_employed)
+<br><b>y</b> — the output variable
+<br> (loan_approved)
+<br><b>Step 2:</b> Split the dataset into <b>training and testing sets</b> using <b>train_test_split()</b> with:
+        </p>
+        <ul style="font-size: 1.5rem;text-align: left;font-weight: 600;">
+            <li>test_size = 0.2</li>
+<li>random_state = 42</li>
+
+        </ul>
+
+        <p style="font-size: 1.5rem;text-align: left;">
+          Store the results in <b>X_train, X_test, y_train, y_test</b>.
+<br><br><b style="color: blueviolet;">Task 4: Train the Decision Tree Model</b>
+<br><b>Step 1:</b> Create a <b>DecisionTreeClassifier</b> model.
+<br>Use the parameter:
+<br><b>max_depth = 4</b>
+<br><b>Step 2:</b> Train the model using the <b>fit()</b> method with <b>X_train</b> and <b>y_train</b>.
+<br><br><b style="color: blueviolet;">Task 5: Visualize the Decision Tree</b>
+<br><b>Step 1:</b> Set the figure size using:
+<br><b>plt.figure(figsize=(20, 10))</b>
+<br><b>Step 2:</b> Use the <b>plot_tree()</b> function to visualize the trained model.
+<br>Use the following parameters:
+
+
+        </p>
+
+        <ul style="font-size: 1.5rem;text-align: left;font-weight: 600;">
+            <li>feature_names</li>
+<li>class_names</li>
+<li>filled=True</li>
+<li>rounded=True</li>
+<li>fontsize=10</li>
+
+        </ul>
+
+        <p style="font-size: 1.5rem;text-align: left;">
+           <b>Step 3:</b> Display the tree using <b>plt.show()</b>.
+<br><br><b style="color: blueviolet;">Task 6: Evaluate the Model</b>
+<br><b>Step 1:</b> Use the <b>predict()</b> method on <b>X_test</b> to generate predictions.
+<br><b>Step 2:</b> Calculate the <b>accuracy score</b> using <b>accuracy_score()</b>.
+<br><b>Step 3:</b> Generate the <b>confusion matrix</b> using <b>confusion_matrix()</b>.
+<br>Print both results.
+<br><br><b style="color: blueviolet;">Task 7: Make Predictions for New Applicants</b>
+
+<br>A list of new loan applicants has already been provided.
+
+<br>Each entry follows this format:
+
+<br>[income_thousands, credit_score, existing_debt_thousands, years_employed]
+<br><b>Step 1:</b> Use the <b>predict()</b> method to determine whether the loan will be approved.
+<br><b>Step 2:</b> Print the results in a readable format.
+
+        </p>
+
+       
+<!--        
+ <div style="text-align: left;">
+            <button class="button" id="showImageBtn">Sample Output</button>
+        </div> -->
+
+        <!-- Hidden Images -->
+
+        <img style="width: 60%;" src="1.gif" alt="Sample GIF" id="sampleImage1" class="hidden-image">
+      
+       
+
+      
+
+   
+
+    </div>
+
+    <script>
+        // Get the image and button elements
+
+        var image1 = document.getElementById("sampleImage1");
+
+        var button = document.getElementById("showImageBtn");
+
+        // When the user clicks the button, toggle the visibility of both images
+        button.onclick = function () {
+            if (image1.style.display === "none" || image1.style.display === "") {
+
+                image1.style.display = "block"; // Show the second image
+            } else {
+
+                image1.style.display = "none"; // Hide the first image
+                // Hide the second image
+            }
+        }
+    </script>
+
+</body>
+
+</html>
